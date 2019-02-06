@@ -1,0 +1,63 @@
+#!C
+
+#define LED_OFF  0x00
+#define VAR  1
+#define HOL  2
+
+//前８個はアミダデータ、後８個は高輝度点灯させる位置データ
+unsigned char led_c[16] = {0b10010010, 
+                           0b11110010,
+                           0b10010010,
+                           0b10011110,
+                           0b10010010,
+                           0b10010010,
+                           0b11110010,
+                           0b10010010,
+                           0b00000000,
+                           0b00000000,
+                           0b00000000,
+                           0b00000000,
+                           0b00000000,
+                           0b00000000,
+                           0b00000000,
+                           0b00000000,};
+//ダイナミック点灯制御用のセレクタデータ
+unsigned char led_r[8] = {1, 2, 4, 8, 16, 32, 64, 128};
+
+//割り込みの周期は20msが望ましい
+//消灯時間がこれで足りるかはやってみないとわからない
+if( タイマ割り込み時 ){
+ //消灯
+ LATxx = LED_OFF;
+ 
+ //処理
+ r = (r+1) % 8;
+ c = (c+1) % 16;
+ 
+ //点灯
+ LATx = led_r[r];
+ LATxx = led_c[c];
+}
+
+void main(void)
+{
+ unsigned char start_r = 0;
+
+ unsigned char trace_r = 1;
+ unsigned char trace_c = 1;
+ unsigned char direction = VAR;
+
+ //ごにょごにょしてアミダ開始位置を取得
+ while();
+
+ //今回は仮に左から2番目とする
+ start_r = 0b00010000;
+ //初期位置がきまったら、データ反映(高輝度点灯し始める)
+ led_c[8] = start_r;
+
+ while(start_r != 0){
+  //スタートしたら、アミダトレースアルゴリズムが走る
+  if(direction == VAR){
+   trace_r++;
+ }
+}
